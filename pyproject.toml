@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ytd"
+version = "0.1.0"
+description = "yt-dlp 기반 유튜브 영상/음원 다운로더 (Windows·macOS·Linux)"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp[default]>=2025.11.12",
+    "platformdirs>=4.2",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.7"]
+dev = ["pytest>=8", "pytest-qt>=4.4"]
+build = ["pyinstaller>=6.11", "pillow>=10"]  # pillow: 아이콘 png → ico/icns
+
+[project.scripts]
+ytd-cli = "ytd.cli:main"
+
+[project.gui-scripts]
+ytd = "ytd.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not network'"
+markers = [
+    "network: 실제로 유튜브에 접속하는 테스트 (pytest -m network 으로 실행)",
+]

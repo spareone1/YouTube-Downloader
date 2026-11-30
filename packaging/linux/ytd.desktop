@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=YT Downloader
+Name[ko]=유튜브 다운로더
+Comment=Download YouTube videos and audio
+Comment[ko]=유튜브 영상과 음원 받기
+Exec=ytd
+Icon=ytd
+Terminal=false
+Categories=AudioVideo;Network;
