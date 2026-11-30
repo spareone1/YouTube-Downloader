@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QPushButton, QRadioButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
-from ytd import __version__
+from ytd import AUTHOR, REPO_URL, __version__
 from ytd.core import paths
 from ytd.core import settings as st
 from ytd.core.options import FilenameStyle
@@ -50,9 +50,10 @@ def _section(title: str, desc: str | None = None) -> tuple[QFrame, QVBoxLayout]:
 
 
 def version_text() -> str:
-    """설정 창에 보이는 버전 (문제 신고 때 알려 달라고 할 정보)."""
+    """설정 창에 보이는 버전·제작자 (문제 신고 때 알려 달라고 할 정보). 제작자를 누르면 GitHub 저장소."""
     import yt_dlp
-    return f"버전 {__version__} · yt-dlp {yt_dlp.version.__version__}"
+    return (f"버전 {__version__} · yt-dlp {yt_dlp.version.__version__} · "
+            f'제작 <a href="{REPO_URL}">{AUTHOR}</a>')
 
 
 class _CheckSignals(QObject):
@@ -185,6 +186,9 @@ class SettingsDialog(QDialog):
         btns.addWidget(self.licenses_btn)
         btns.addStretch(1)
         self.version_label = _label(version_text(), "muted")
+        self.version_label.setTextFormat(Qt.TextFormat.RichText)
+        self.version_label.setOpenExternalLinks(True)
+        self.version_label.setToolTip(REPO_URL)
         btns.addWidget(self.version_label)
         btns.addSpacing(8)
         cancel = _button("취소")

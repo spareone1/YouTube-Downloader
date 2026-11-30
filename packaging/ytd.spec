@@ -9,7 +9,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 ROOT = Path(SPECPATH).parent  # noqa: F821 (PyInstaller가 넣어 주는 변수)
 sys.path.insert(0, str(ROOT / "src"))
-from ytd import __version__  # noqa: E402
+from ytd import AUTHOR, COPYRIGHT_YEAR, __version__  # noqa: E402
 from ytd.core.paths import platform_key  # noqa: E402
 
 PLAT = platform_key()
@@ -93,5 +93,6 @@ if PLAT == "mac":
             "NSHighResolutionCapable": True,
             "LSMinimumSystemVersion": "11.0",
             "NSRequiresAquaSystemAppearance": False,  # 다크 모드 따라가기
+            "NSHumanReadableCopyright": f"© {COPYRIGHT_YEAR} {AUTHOR}",
         },
     )

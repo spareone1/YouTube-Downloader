@@ -71,6 +71,7 @@ def _palette(t: Tokens) -> QPalette:
         QPalette.ColorRole.ToolTipText: t.text, QPalette.ColorRole.PlaceholderText: t.muted,
         QPalette.ColorRole.Mid: t.border, QPalette.ColorRole.Midlight: t.border,
         QPalette.ColorRole.Dark: t.border, QPalette.ColorRole.Light: t.card,
+        QPalette.ColorRole.Link: t.accent, QPalette.ColorRole.LinkVisited: t.accent,
     }
     for role, color in roles.items():
         p.setColor(role, QColor(color))

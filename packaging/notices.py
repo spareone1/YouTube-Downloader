@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "licenses"
 DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT / "src"))
-from ytd import __version__  # noqa: E402
+from ytd import AUTHOR, COPYRIGHT_YEAR, __version__  # noqa: E402
 from ytd.core.paths import platform_key  # noqa: E402
 
 REPO = "https://github.com/spareone1/YouTube-Downloader"
@@ -119,6 +119,7 @@ def build(download_source: bool = True) -> Path:
     lines = [
         f"유튜브 다운로더 {__version__} — 오픈소스 고지 (Third-party notices)",
         f"소스 코드: {REPO}",
+        f"Copyright (C) {COPYRIGHT_YEAR} {AUTHOR}",
         "이 프로그램의 라이선스: GPL-3.0-or-later (GPL-3.0.txt)",
         "",
         "이 프로그램은 아래 오픈소스 소프트웨어를 포함합니다. 각 라이선스 원문은 이 폴더에 있습니다.",

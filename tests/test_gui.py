@@ -635,3 +635,5 @@ def test_version_is_visible(window, qtbot):
     dlg = SettingsDialog(Settings())
     qtbot.addWidget(dlg)
     assert dlg.version_label.text().startswith(f"버전 {__version__} · yt-dlp ")
+    assert 'href="https://github.com/spareone1/YouTube-Downloader">spareone</a>' in dlg.version_label.text()
+    assert dlg.version_label.openExternalLinks()
