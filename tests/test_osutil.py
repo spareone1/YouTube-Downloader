@@ -9,7 +9,9 @@ def test_windows_uses_explorer_select_as_single_string():
 
 
 def test_mac_uses_open_reveal():
-    assert reveal_commands(Path("/Users/me/a.mp3"), "darwin") == [["open", "-R", "/Users/me/a.mp3"]]
+    p = Path("/Users/me/a.mp3")
+    # 경로 문자열은 테스트를 돌리는 OS의 구분자를 따른다 (Windows CI에서는 \)
+    assert reveal_commands(p, "darwin") == [["open", "-R", str(p)]]
 
 
 def test_linux_tries_dbus_then_folder(tmp_path):
