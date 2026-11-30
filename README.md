@@ -61,7 +61,6 @@ python3 -m venv .venv
 .venv/bin/pip install -e ".[gui,dev]"      # Windows: .venv\Scripts\pip
 
 .venv/bin/ytd                               # GUI 실행
-.venv/bin/ytd-cli audio "URL" -f mp3        # 명령줄로 받기
 .venv/bin/pytest                            # 테스트 (네트워크 테스트는 pytest -m network)
 ```
 

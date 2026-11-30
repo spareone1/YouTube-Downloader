@@ -187,7 +187,6 @@ yt_downloader/
 │   │   ├── workers.py       # QThreadPool 작업, 진행률 시그널
 │   │   ├── playlist_dialog.py
 │   │   └── settings_dialog.py
-│   └── cli.py               # (선택) 디버깅용 간단 CLI — 같은 core 사용
 ├── assets/                  # 아이콘 (.ico / .icns / .png), Linux용 ytd.desktop
 ├── vendor/ffmpeg/{win,mac,linux}/ # 빌드 시 받아서 넣음 (저장소에는 커밋하지 않음)
 ├── packaging/               # fetch_vendor.py, ytd.spec, build.py, make_icon.py, linux/ytd.desktop
@@ -248,7 +247,7 @@ python packaging/build.py --network  # 자체 점검에서 실제 다운로드�
 
 | 단계 | 내용 | 완료 기준 |
 |---|---|---|
-| M1 ✅ (macOS 확인) | 골격, `core/options`·`engine`, ffmpeg 찾기, 간단 CLI로 영상/음원 다운로드 | mac·Windows·Linux 모두 mp4, mp3 생성 |
+| M1 ✅ (macOS 확인) | 골격, `core/options`·`engine`, ffmpeg 찾기, 영상/음원 다운로드 (개발용 CLI는 이후 삭제 — GUI 전용) | mac·Windows·Linux 모두 mp4, mp3 생성 |
 | M2 ✅ (macOS 확인) | 메인 창: URL 입력, 형식 선택, 저장 위치, 대기열 1개 순차 다운로드 + 진행 막대. (URL 목록 파싱·txt 불러오기·드래그 앤 드롭은 이 단계에서 미리 구현) | 다운로드 중 화면이 멈추지 않음 |
 | M3 ✅ (macOS 확인) | 정보 미리 가져오기(제목·썸네일), 취소, 오류 메시지, 우클릭 메뉴, 폴더 열기 | 취소 시 잔여 파일 없음 |
 | M4 ✅ (macOS 확인) | **영상 URL 목록 입력**(붙여넣기·txt 불러오기·중복 제거·완료 요약·실패 재시도), 재생목록 선택 창, 동시 다운로드, 중복 건너뛰기 | URL 30개 목록(중복·잘못된 줄 섞음) 정상 처리, 20개짜리 재생목록 정상 처리 |

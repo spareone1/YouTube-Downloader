@@ -17,9 +17,6 @@ gui = ["PySide6>=6.7"]
 dev = ["pytest>=8", "pytest-qt>=4.4"]
 build = ["pyinstaller>=6.11", "pillow>=10"]  # pillow: 아이콘 png → ico/icns
 
-[project.scripts]
-ytd-cli = "ytd.cli:main"
-
 [project.gui-scripts]
 ytd = "ytd.__main__:main"
 
