@@ -7,6 +7,8 @@ name = "ytd"
 version = "0.1.0"
 description = "yt-dlp 기반 유튜브 영상/음원 다운로더 (Windows·macOS·Linux)"
 requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 dependencies = [
     "yt-dlp[default]>=2025.11.12",
     "platformdirs>=4.2",
