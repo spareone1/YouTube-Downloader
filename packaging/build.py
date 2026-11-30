@@ -4,10 +4,10 @@
     python packaging/build.py --network    # 자체 점검에서 실제 다운로드까지 확인
     python packaging/build.py --no-deno    # deno 없이 (용량 ↓, 사용자 PC의 deno/node에 의존)
 
-결과 (dist/):
-  Windows  ytd-<버전>-windows-x64.zip           (ytd 폴더 안 ytd.exe)
-  macOS    ytd-<버전>-macos-<arm64|x64>.dmg      (YTDownloader.app)
-  Linux    ytd-<버전>-linux-x86_64.AppImage  +  ytd-<버전>-linux-x86_64.tar.gz
+결과 (dist/) — 파일 이름에 버전을 넣지 않는다 (README 버튼이 최신 릴리스의 같은 이름 파일을 바로 받음):
+  Windows  ytd-windows-x64.zip                 (ytd 폴더 안 ytd.exe)
+  macOS    ytd-macos-<arm64|x64>.dmg            (YTDownloader.app)
+  Linux    ytd-linux-x86_64.AppImage  +  ytd-linux-x86_64.tar.gz
 """
 from __future__ import annotations
 
@@ -71,14 +71,14 @@ def package(key: str) -> list[Path]:
     arch = platform.machine().lower()
     outs: list[Path] = []
     if key == "win":
-        out = DIST / f"ytd-{__version__}-windows-x64.zip"
+        out = DIST / "ytd-windows-x64.zip"
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for f in (DIST / "ytd").rglob("*"):
                 z.write(f, Path("ytd") / f.relative_to(DIST / "ytd"))
         outs.append(out)
     elif key == "mac":
         arch_name = "arm64" if arch in ("arm64", "aarch64") else "x64"
-        out = DIST / f"ytd-{__version__}-macos-{arch_name}.dmg"
+        out = DIST / f"ytd-macos-{arch_name}.dmg"
         out.unlink(missing_ok=True)
         stage = WORK / "dmg"
         shutil.rmtree(stage, ignore_errors=True)
@@ -89,7 +89,7 @@ def package(key: str) -> list[Path]:
         run(["hdiutil", "create", "-volname", "YTDownloader", "-srcfolder", stage, "-ov", "-format", "UDZO", out])
         outs.append(out)
     else:
-        base = f"ytd-{__version__}-linux-x86_64"
+        base = "ytd-linux-x86_64"
         tgz = DIST / f"{base}.tar.gz"
         with tarfile.open(tgz, "w:gz") as t:
             t.add(DIST / "ytd", arcname="ytd")

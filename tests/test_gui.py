@@ -627,3 +627,11 @@ def test_settings_dialog_hides_safari_on_windows(qtbot):
     qtbot.addWidget(dlg)
     assert dlg.browser_combo.findData("safari") == -1
     assert dlg.result_settings().cookies_browser == "chrome"
+
+
+def test_version_is_visible(window, qtbot):
+    from ytd import __version__
+    assert window.windowTitle() == f"유튜브 다운로더 {__version__}"
+    dlg = SettingsDialog(Settings())
+    qtbot.addWidget(dlg)
+    assert dlg.version_label.text().startswith(f"버전 {__version__} · yt-dlp ")

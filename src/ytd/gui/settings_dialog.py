@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QPushButton, QRadioButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
+from ytd import __version__
 from ytd.core import paths
 from ytd.core import settings as st
 from ytd.core.options import FilenameStyle
@@ -46,6 +47,12 @@ def _section(title: str, desc: str | None = None) -> tuple[QFrame, QVBoxLayout]:
     if desc:
         v.addWidget(_label(desc, "muted", wrap=True))
     return frame, v
+
+
+def version_text() -> str:
+    """설정 창에 보이는 버전 (문제 신고 때 알려 달라고 할 정보)."""
+    import yt_dlp
+    return f"버전 {__version__} · yt-dlp {yt_dlp.version.__version__}"
 
 
 class _CheckSignals(QObject):
@@ -177,6 +184,9 @@ class SettingsDialog(QDialog):
         self.licenses_btn.clicked.connect(self.open_licenses)
         btns.addWidget(self.licenses_btn)
         btns.addStretch(1)
+        self.version_label = _label(version_text(), "muted")
+        btns.addWidget(self.version_label)
+        btns.addSpacing(8)
         cancel = _button("취소")
         cancel.clicked.connect(self.reject)
         ok = _button("저장", "primary")

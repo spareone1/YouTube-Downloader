@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
+from ytd import __version__
 from ytd.core import engine, osutil, paths, queue_store, url_list
 from ytd.core import settings as st
 from ytd.core.errors import UserError
@@ -79,7 +80,7 @@ class MainWindow(QMainWindow):
         self.ffmpeg = ffmpeg
         # 테스트에서 대화상자를 대신할 수 있게 주입 가능하게 둔다
         self._confirm = confirm or self._ask_yes_no
-        self.setWindowTitle("유튜브 다운로더")
+        self.setWindowTitle(f"유튜브 다운로더 {__version__}")
         self.resize(980, 760)
         self.setMinimumSize(760, 600)
         self.setAcceptDrops(True)

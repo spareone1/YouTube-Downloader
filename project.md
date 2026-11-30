@@ -213,11 +213,13 @@ python packaging/build.py --network  # 자체 점검에서 실제 다운로드�
 ```
 | OS | 결과 (dist/) |
 |---|---|
-| Windows | `ytd-<버전>-windows-x64.zip` (폴더 방식, 안에 `ytd.exe`) — `--onefile`은 실행이 느리고 백신 오탐이 잦아 쓰지 않음 |
-| macOS | `ytd-<버전>-macos-arm64.dmg` (`YTDownloader.app`, 화면 이름 "유튜브 다운로더") |
-| Linux | `ytd-<버전>-linux-x86_64.AppImage` + FUSE 없는 환경용 `….tar.gz` |
+| Windows | `ytd-windows-x64.zip` (폴더 방식, 안에 `ytd.exe`) — `--onefile`은 실행이 느리고 백신 오탐이 잦아 쓰지 않음 |
+| macOS | `ytd-macos-arm64.dmg` (`YTDownloader.app`, 화면 이름 "유튜브 다운로더") |
+| Linux | `ytd-linux-x86_64.AppImage` + FUSE 없는 환경용 `….tar.gz` |
 
 파일 구성: `packaging/fetch_vendor.py`(도구 받기), `packaging/ytd.spec`(PyInstaller), `packaging/build.py`(전체 빌드), `packaging/make_icon.py`(아이콘 생성 → `assets/icon.png`), `.github/workflows/build.yml`(CI).
+
+파일 이름에는 버전을 넣지 않는다 → README 버튼이 `releases/latest/download/<이름>`으로 최신 버전을 바로 받는다. 버전은 릴리스 제목, 앱 창 제목, 설정 창에서 확인한다.
 
 ## 7.2 동봉하는 도구 (`vendor/<종류>/<win|mac|linux>/`, 저장소에는 넣지 않음)
 - **ffmpeg·ffprobe** (필수): Windows/Linux는 FFmpeg-Builds(BtbN)의 **LGPL** 정적 빌드 — 영상 인코딩을 하지 않으므로 충분하고 mp3(lame)는 포함. macOS는 martin-riedl.de 정적 빌드 (GPL). Finder에서 연 앱은 터미널 PATH(`/opt/homebrew/bin`)를 못 보므로 동봉이 꼭 필요하다 (실제 확인함).

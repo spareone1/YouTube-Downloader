@@ -3,11 +3,11 @@
 유튜브 영상과 음원을 쉽게 받는 데스크톱 프로그램입니다. Windows · macOS · Linux에서 동작하고, [yt-dlp](https://github.com/yt-dlp/yt-dlp)를 사용합니다.
 
 <p align="center">
-  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/windows.svg" alt="Windows 다운로드" height="52"></a>
-  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/macos.svg" alt="macOS 다운로드" height="52"></a>
-  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/linux.svg" alt="Linux 다운로드" height="52"></a>
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest/download/ytd-windows-x64.zip"><img src="docs/buttons/windows.svg" alt="Windows 다운로드" height="52"></a>
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest/download/ytd-macos-arm64.dmg"><img src="docs/buttons/macos.svg" alt="macOS 다운로드" height="52"></a>
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest/download/ytd-linux-x86_64.AppImage"><img src="docs/buttons/linux.svg" alt="Linux 다운로드" height="52"></a>
 </p>
-<p align="center"><sub>최신 릴리스에서 Windows <code>.zip</code> · macOS <code>.dmg</code> · Linux <code>.AppImage</code>를 받으세요. 설치 방법과 첫 실행 경고 대처는 <a href="#설치">설치</a> 항목에 있습니다.</sub></p>
+<p align="center"><sub>버튼을 누르면 최신 버전이 바로 받아집니다. macOS판은 <b>Apple Silicon(M1 이후) 전용</b>입니다.<br>설치 방법과 첫 실행 경고 대처는 <a href="#설치">설치</a> 항목, 지난 버전과 변경 내역은 <a href="https://github.com/spareone1/YouTube-Downloader/releases">릴리스 목록</a>에 있습니다.</sub></p>
 
 ![메인 화면](docs/screenshot.png)
 
@@ -30,9 +30,9 @@
 
 | 운영체제 | 파일 | 실행 방법 |
 |---|---|---|
-| Windows 10/11 (64비트) | `ytd-<버전>-windows-x64.zip` | 압축을 풀고 `ytd\ytd.exe` 실행 |
-| macOS 11 이상 (Apple Silicon) | `ytd-<버전>-macos-arm64.dmg` | 열어서 `YTDownloader`를 `Applications`로 끌어다 놓기 |
-| Linux (x86_64) | `ytd-<버전>-linux-x86_64.AppImage` | `chmod +x` 후 실행 |
+| Windows 10/11 (64비트) | `ytd-windows-x64.zip` | 압축을 풀고 `ytd\ytd.exe` 실행 |
+| macOS 11 이상 (Apple Silicon, M1 이후) | `ytd-macos-arm64.dmg` | 열어서 `YTDownloader`를 `Applications`로 끌어다 놓기 |
+| Linux (x86_64) | `ytd-linux-x86_64.AppImage` | `chmod +x` 후 실행 |
 
 ### 처음 실행할 때 경고가 뜨면
 
@@ -52,6 +52,8 @@
 - 동시 다운로드 개수, 파일 이름 규칙, 자막 언어, 로그인 쿠키는 오른쪽 위 **설정**에서 바꿉니다.
 
 ## 문제가 생기면
+
+- 문제를 알려 주실 때는 **설정** 창 아래에 보이는 버전을 함께 적어 주세요. (창 제목에도 버전이 있습니다)
 
 - **갑자기 다운로드가 안 될 때**: 유튜브가 바뀌면 yt-dlp도 업데이트가 필요합니다. 새 버전의 프로그램을 받아 주세요.
 - **"로그인이 필요한 영상입니다"**: 설정 → 로그인(쿠키)에서 브라우저를 고르고 **쿠키 확인**을 눌러 보세요. Windows의 Chrome·Edge는 브라우저를 완전히 닫아야 읽히는 경우가 많습니다.
