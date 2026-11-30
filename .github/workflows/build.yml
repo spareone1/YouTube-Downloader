@@ -10,6 +10,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONUTF8: "1"   # Windows 기본 출력 인코딩(cp1252)에서 한글 출력이 깨지지 않게
+
 jobs:
   build:
     strategy:

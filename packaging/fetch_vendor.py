@@ -26,6 +26,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+# Windows 콘솔/CI의 기본 출력 인코딩(cp1252)은 한글을 못 써서 print에서 멈춘다 → UTF-8로
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build" / "vendor-cache"
 FFMPEG_BUILDS_API = "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/tags/latest"

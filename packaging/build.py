@@ -23,6 +23,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+# Windows 콘솔/CI의 기본 출력 인코딩(cp1252)은 한글을 못 써서 print에서 멈춘다 → UTF-8로
+for _stream in (sys.stdout, sys.stderr):
+    if _stream is not None and hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 DIST = ROOT / "dist"
@@ -39,7 +44,8 @@ def plat_key() -> str:
 
 def run(cmd: list[str], **kw) -> None:
     print("$", " ".join(map(str, cmd)))
-    subprocess.run([str(c) for c in cmd], check=True, **kw)
+    env = dict(kw.pop("env", None) or os.environ, PYTHONUTF8="1")
+    subprocess.run([str(c) for c in cmd], check=True, env=env, **kw)
 
 
 def app_dir(key: str) -> Path:
@@ -147,4 +153,12 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BaseException as e:
+        if os.environ.get("GITHUB_ACTIONS") and not isinstance(e, KeyboardInterrupt):
+            # 로그인 없이 볼 수 있는 실패 주석으로 원인을 남긴다
+            import traceback
+            tail = " / ".join(traceback.format_exc().strip().splitlines()[-4:])[:900]
+            print(f"::error title=build.py::{tail}", flush=True)
+        raise
