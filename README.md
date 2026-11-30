@@ -2,9 +2,12 @@
 
 유튜브 영상과 음원을 쉽게 받는 데스크톱 프로그램입니다. Windows · macOS · Linux에서 동작하고, [yt-dlp](https://github.com/yt-dlp/yt-dlp)를 사용합니다.
 
-### ⬇️ [최신 버전 다운로드](https://github.com/spareone1/YouTube-Downloader/releases/latest)
-
-Windows(`.zip`) · macOS(`.dmg`) · Linux(`.AppImage`) 중 맞는 파일을 받으세요. 설치 방법과 첫 실행 시 경고 대처는 [아래 설치 항목](#설치)에 있습니다.
+<p align="center">
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/windows.svg" alt="Windows 다운로드" height="52"></a>
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/macos.svg" alt="macOS 다운로드" height="52"></a>
+  <a href="https://github.com/spareone1/YouTube-Downloader/releases/latest"><img src="docs/buttons/linux.svg" alt="Linux 다운로드" height="52"></a>
+</p>
+<p align="center"><sub>최신 릴리스에서 Windows <code>.zip</code> · macOS <code>.dmg</code> · Linux <code>.AppImage</code>를 받으세요. 설치 방법과 첫 실행 경고 대처는 <a href="#설치">설치</a> 항목에 있습니다.</sub></p>
 
 ![메인 화면](docs/screenshot.png)
 
