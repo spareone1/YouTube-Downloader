@@ -35,6 +35,11 @@ if PLAT == "linux":
 
 datas = [(str(ROOT / "assets" / "icon.png"), "assets"), (str(ROOT / "assets" / "icon-256.png"), "assets")]
 datas += collect_data_files("yt_dlp_ejs")          # 유튜브 서명 계산용 JS 스크립트
+_LICENSES = ROOT / "build" / "licenses"               # packaging/notices.py 가 만든 오픈소스 고지
+if _LICENSES.is_dir():
+    datas.append((str(_LICENSES), "licenses"))
+elif not ALLOW_NO_VENDOR:
+    raise SystemExit("build/licenses 가 없습니다. packaging/build.py 로 빌드하세요.")
 hiddenimports = collect_submodules("yt_dlp_ejs")
 
 a = Analysis(  # noqa: F821

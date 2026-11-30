@@ -147,6 +147,8 @@ def fetch_deno(key: str, force: bool) -> None:
     name = f"deno-{target}.zip"
     data = download(f"https://github.com/denoland/deno/releases/latest/download/{name}", name)
     install(extract_member(data, name, exe), dest)
+    lic = ROOT / "vendor" / "deno" / "LICENSE.md"
+    lic.write_bytes(download("https://raw.githubusercontent.com/denoland/deno/main/LICENSE.md", "deno-LICENSE.md"))
 
 
 def main() -> int:

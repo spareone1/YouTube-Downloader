@@ -24,6 +24,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 DIST = ROOT / "dist"
 WORK = ROOT / "build"
 sys.path.insert(0, str(ROOT / "src"))
@@ -77,6 +78,7 @@ def package(key: str) -> list[Path]:
         shutil.rmtree(stage, ignore_errors=True)
         stage.mkdir(parents=True)
         shutil.copytree(DIST / "YTDownloader.app", stage / "YTDownloader.app", symlinks=True)
+        shutil.copytree(WORK / "licenses", stage / "LICENSES")
         (stage / "Applications").symlink_to("/Applications")  # 끌어다 놓아 설치
         run(["hdiutil", "create", "-volname", "YTDownloader", "-srcfolder", stage, "-ov", "-format", "UDZO", out])
         outs.append(out)
@@ -126,12 +128,18 @@ def main() -> int:
     if args.no_deno:
         shutil.rmtree(ROOT / "vendor" / "deno", ignore_errors=True)
 
+    import notices  # packaging/notices.py
+    licenses = notices.build(download_source=True)
+
     for p in (DIST / "ytd", DIST / "YTDownloader.app"):
         shutil.rmtree(p, ignore_errors=True)
     run([sys.executable, "-m", "PyInstaller", ROOT / "packaging" / "ytd.spec", "--noconfirm", "--clean",
          "--distpath", DIST, "--workpath", WORK / "pyinstaller"])
     selftest(key, args.network)
+    if key != "mac":  # 압축을 풀었을 때 바로 보이게 (macOS는 dmg 안에 둔다)
+        shutil.copytree(licenses, DIST / "ytd" / "LICENSES", dirs_exist_ok=True)
     outs = package(key)
+    outs += sorted(DIST.glob("ffmpeg-*-source.*"))
     print("\n완료:")
     for o in outs:
         print(f"  {o.relative_to(ROOT)}  ({o.stat().st_size / 1e6:.0f}MB)")

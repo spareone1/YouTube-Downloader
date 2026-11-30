@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-14, ubuntu-22.04]   # macos-14 = Apple Silicon, ubuntu 22.04 = 오래된 glibc 호환
+        os: [windows-latest, macos-latest, ubuntu-22.04]   # macos-latest = Apple Silicon, ubuntu 22.04 = 오래된 glibc 호환
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,8 @@ jobs:
             dist/*.zip
             dist/*.dmg
             dist/*.AppImage
-            dist/*.tar.gz
+            dist/ytd-*.tar.gz
+            dist/ffmpeg-*-source.*
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

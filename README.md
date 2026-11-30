@@ -80,6 +80,8 @@ python3 -m venv .venv
 
 ## 함께 쓰는 프로그램
 
+자세한 버전·라이선스와 FFmpeg 소스 제공 안내는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 배포 파일에는 `LICENSES/` 폴더로 들어 있고, 앱의 **설정 → 오픈소스 라이선스**에서도 열 수 있습니다.
+
 | 이름 | 용도 | 라이선스 |
 |---|---|---|
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | 다운로드 엔진 | Unlicense |

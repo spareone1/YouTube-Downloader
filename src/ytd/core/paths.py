@@ -92,6 +92,14 @@ def asset(name: str) -> Path | None:
     return None
 
 
+def licenses_dir() -> Path | None:
+    """오픈소스 고지 폴더 (패키징된 앱: 앱 안 licenses/, 개발: build/licenses 또는 licenses/)."""
+    meipass = getattr(sys, "_MEIPASS", None)
+    cands = ([Path(meipass) / "licenses"] if meipass else []) + \
+        [_PROJECT_ROOT / "build" / "licenses", _PROJECT_ROOT / "licenses"]
+    return next((d for d in cands if d.is_dir()), None)
+
+
 def settings_file() -> Path:
     return config_dir() / "settings.json"
 

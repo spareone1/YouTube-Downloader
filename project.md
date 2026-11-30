@@ -226,6 +226,14 @@ python packaging/build.py --network  # 자체 점검에서 실제 다운로드�
 - 크기: macOS 앱 본체 93MB + ffmpeg·ffprobe 134MB + deno 82MB → dmg 147MB (압축). 쓰지 않는 Qt 모듈(PDF·QML·Quick)은 빌드에서 뺀다.
 - 확인한 버전 (2026-11-30): ffmpeg 9.1 (martin-riedl, mp3·opus·flac·aac 인코더 포함, 시스템 라이브러리 외 의존성 없음), deno 2.9.8.
 
+## 7.2.1 오픈소스 고지 (packaging/notices.py)
+빌드 때 `build/licenses/`에 모아 앱 안(`licenses/`)과 배포 파일 옆(`LICENSES/`)에 넣는다.
+- `THIRD_PARTY_NOTICES.txt`: 실제 동봉한 FFmpeg 버전·빌드 설정(`ffmpeg -version`)·라이선스(`ffmpeg -L`), deno·Python·파이썬 패키지 목록
+- GPL-3.0 / LGPL-3.0 원문(저장소 `licenses/`), Deno MIT, 파이썬 패키지별 license 파일
+- **FFmpeg 소스**: 동봉한 빌드와 같은 버전의 소스(`dist/ffmpeg-<버전>-source.*`)를 받아 릴리스에 첨부. 빌드 버전이 git 커밋이면 그 커밋의 소스, 릴리스 버전이면 ffmpeg.org 배포본.
+- 앱의 설정 창 `오픈소스 라이선스` 버튼으로 연다.
+- **주의**: yt-dlp[default]가 쓰는 mutagen이 GPL-2.0-or-later이고 앱 안에 함께 묶이므로, 배포할 때 이 프로젝트도 GPL 호환 라이선스로 공개하는 것이 안전하다.
+
 ## 7.3 자체 점검
 `ytd --selftest [--offline] [--out 결과.txt]` — ffmpeg·ffprobe·JS 런타임·GUI 창 생성(+네트워크: 정보 조회, mp3 다운로드)을 확인한다. 빌드 스크립트와 CI가 빌드 직후 실행하며, 실패하면 빌드 실패.
 

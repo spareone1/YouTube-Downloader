@@ -5,12 +5,14 @@ import dataclasses
 import threading
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Qt, Signal
+from PySide6.QtCore import QObject, Qt, QUrl, Signal
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QButtonGroup, QCheckBox, QComboBox, QDialog, QFileDialog, QFrame, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QRadioButton, QScrollArea, QVBoxLayout, QWidget,
 )
 
+from ytd.core import paths
 from ytd.core import settings as st
 from ytd.core.options import FilenameStyle
 from ytd.core.settings import Settings
@@ -170,6 +172,10 @@ class SettingsDialog(QDialog):
         reset = _button("기본값으로", "ghost")
         reset.clicked.connect(self._reset)
         btns.addWidget(reset)
+        self.licenses_btn = _button("오픈소스 라이선스", "ghost")
+        self.licenses_btn.setToolTip("이 프로그램에 포함된 FFmpeg·Qt·yt-dlp 등의 라이선스와 소스 안내")
+        self.licenses_btn.clicked.connect(self.open_licenses)
+        btns.addWidget(self.licenses_btn)
         btns.addStretch(1)
         cancel = _button("취소")
         cancel.clicked.connect(self.reject)
@@ -223,6 +229,13 @@ class SettingsDialog(QDialog):
         self.subs_edit.setText(d.subtitle_langs)
         self.auto_subs_check.setChecked(d.auto_subtitles)
         self.cookie_none.setChecked(True)
+
+    def open_licenses(self) -> None:
+        d = paths.licenses_dir()
+        if d is None:
+            return
+        notice = d / "THIRD_PARTY_NOTICES.txt"
+        QDesktopServices.openUrl(QUrl.fromLocalFile(str(notice if notice.exists() else d)))
 
     def _choose_cookie_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(self, "cookies.txt 선택", str(Path.home()),
