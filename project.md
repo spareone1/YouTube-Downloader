@@ -254,7 +254,7 @@ python packaging/build.py --network  # 자체 점검에서 실제 다운로드�
 | M3 ✅ (macOS 확인) | 정보 미리 가져오기(제목·썸네일), 취소, 오류 메시지, 우클릭 메뉴, 폴더 열기 | 취소 시 잔여 파일 없음 |
 | M4 ✅ (macOS 확인) | **영상 URL 목록 입력**(붙여넣기·txt 불러오기·중복 제거·완료 요약·실패 재시도), 재생목록 선택 창, 동시 다운로드, 중복 건너뛰기 | URL 30개 목록(중복·잘못된 줄 섞음) 정상 처리, 20개짜리 재생목록 정상 처리 |
 | M5 ✅ (macOS 확인) | 설정 창·저장, 쿠키 옵션, 자막 | 재실행 시 설정 유지 |
-| M6 🔶 (macOS 완료: ffmpeg·deno 동봉 dmg 147MB, PATH 없이 다운로드 확인 / Windows·Linux 미확인) | PyInstaller 패키징(+AppImage), ffmpeg 동봉, GitHub Actions 3개 OS 빌드 | Python 없는 Windows PC, 깨끗한 Ubuntu에서 실행 |
+| M6 ✅ (2026-11-30 v0.1.0 공개: CI 3개 OS 빌드·자체 점검 통과, macOS는 실제 다운로드까지 확인 / Windows·Linux 실제 PC 실행은 미확인) | PyInstaller 패키징(+AppImage), ffmpeg 동봉, GitHub Actions 3개 OS 빌드 | Python 없는 Windows PC, 깨끗한 Ubuntu에서 실행 |
 | M7 | 업데이트 확인, 다크 모드, 영어 UI (선택) | — |
 
 # 9. 테스트 체크리스트 (각 OS에서)
