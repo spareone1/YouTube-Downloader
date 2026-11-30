@@ -152,13 +152,22 @@ def main() -> int:
     return 0
 
 
+def _annotate_failure() -> None:
+    """CI에서 실패 원인을 로그인 없이 볼 수 있는 주석으로 남긴다."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        import traceback
+        tail = " / ".join(traceback.format_exc().strip().splitlines()[-4:])[:900]
+        print(f"::error title=build.py::{tail}", flush=True)
+
+
 if __name__ == "__main__":
     try:
-        sys.exit(main())
-    except BaseException as e:
-        if os.environ.get("GITHUB_ACTIONS") and not isinstance(e, KeyboardInterrupt):
-            # 로그인 없이 볼 수 있는 실패 주석으로 원인을 남긴다
-            import traceback
-            tail = " / ".join(traceback.format_exc().strip().splitlines()[-4:])[:900]
-            print(f"::error title=build.py::{tail}", flush=True)
+        code = main()
+    except SystemExit as e:
+        if e.code not in (0, None):  # 정상 종료(0)는 실패가 아니다
+            _annotate_failure()
         raise
+    except Exception:
+        _annotate_failure()
+        raise
+    sys.exit(code)
