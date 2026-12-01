@@ -151,3 +151,12 @@ def test_spec_slug_ignores_extras_but_separates_formats():
     assert spec_slug(AudioSpec(format="flac", bitrate=320)) == spec_slug(AudioSpec(format="flac")) == "audio-flac"
     common = CommonSpec(output_dir=Path("/o"), archive_dir=Path("/a"))
     assert build_options(AudioSpec(), common)["download_archive"] != build_options(VideoSpec(), common)["download_archive"]
+
+
+def test_windows_name_limit():
+    from pathlib import Path
+    from ytd.core.options import windows_name_limit
+    assert windows_name_limit(Path("/x"), "darwin") is None
+    short = windows_name_limit(Path("C:/Users/a/Downloads/ytd"), "win32")
+    assert short == 259 - len(str(Path("C:/Users/a/Downloads/ytd"))) - 1 - 30
+    assert windows_name_limit(Path("C:/" + "a" * 300), "win32") == 20

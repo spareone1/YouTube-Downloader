@@ -34,6 +34,8 @@
 | macOS 11 이상 (Apple Silicon, M1 이후) | `ytd-macos-arm64.dmg` | 열어서 `YTDownloader`를 `Applications`로 끌어다 놓기 |
 | Linux (x86_64) | `ytd-linux-x86_64.AppImage` | `chmod +x` 후 실행 |
 
+> **Windows**: zip을 연 채로 `ytd.exe`를 바로 실행하면 첫 곡만 받아지고 그다음부터 "ffmpeg" 오류가 납니다. 반드시 **우클릭 → 모두 압축 풀기**로 푼 다음 실행하세요.
+
 ### 처음 실행할 때 경고가 뜨면
 
 이 프로그램은 유료 개발자 인증서로 서명하지 않았기 때문에 처음 한 번 경고가 뜹니다.

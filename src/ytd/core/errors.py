@@ -27,7 +27,7 @@ _RULES: list[tuple[str, str]] = [
     (r"not available in your country|geo.?restrict", "이 지역에서는 볼 수 없는 영상입니다."),
     (r"premieres in|live event will begin|this live event", "아직 시작하지 않은 실시간/최초 공개 영상입니다."),
     (r"unsupported url|is not a valid url", "지원하지 않는 주소입니다. 유튜브 영상/재생목록 주소인지 확인하세요."),
-    (r"ffmpeg.*not (found|installed)|ffprobe.*not found", "ffmpeg를 찾을 수 없습니다. 프로그램을 다시 설치하세요."),
+    (r"ffmpeg.*not (found|installed)|ffprobe.*not found", "ffmpeg를 실행하지 못했습니다. 압축을 모두 푼 폴더에서 실행했는지, 백신이 ffmpeg.exe를 막지 않았는지 확인한 뒤 프로그램을 다시 켜 보세요."),
     (r"could not find \w+ cookies database",
      "그 브라우저의 쿠키를 찾지 못했습니다. 브라우저가 설치되어 있고 YouTube에 로그인했는지 확인하세요."),
     (r"operation not permitted.*(cookies|safari)",

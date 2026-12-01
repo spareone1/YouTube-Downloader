@@ -637,3 +637,18 @@ def test_version_is_visible(window, qtbot):
     assert dlg.version_label.text().startswith(f"버전 {__version__} · yt-dlp ")
     assert 'href="https://github.com/spareone1/YouTube-Downloader">spareone</a>' in dlg.version_label.text()
     assert dlg.version_label.openExternalLinks()
+
+
+def test_single_instance_brings_window_forward(qtbot):
+    import uuid
+    from PySide6.QtWidgets import QWidget
+    from ytd.gui.app import SingleInstance, notify_running_instance
+    key = f"ytd-test-{uuid.uuid4().hex[:8]}"
+    assert not notify_running_instance(key, 200)
+    guard = SingleInstance(key)
+    w = QWidget()
+    qtbot.addWidget(w)
+    guard.window = w
+    assert notify_running_instance(key, 1000)
+    qtbot.waitUntil(w.isVisible, timeout=2000)
+    guard.server.close()

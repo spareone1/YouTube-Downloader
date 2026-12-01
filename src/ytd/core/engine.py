@@ -1,6 +1,7 @@
 """yt-dlp 실행: 정보 조회, 다운로드, 진행률, 취소."""
 from __future__ import annotations
 
+import sys
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -8,6 +9,7 @@ from typing import Callable
 
 import yt_dlp
 from yt_dlp.postprocessor.common import PostProcessor
+from yt_dlp.postprocessor.ffmpeg import FFmpegPostProcessor
 from yt_dlp.utils import DownloadCancelled
 
 from .errors import UserError, to_user_error
@@ -240,6 +242,29 @@ def fetch_info(url: str, common: CommonSpec) -> VideoInfo:
     return _to_video_info(info)
 
 
+def _missing_ffmpeg(location: Path | None) -> Path | None:
+    """지정된 ffmpeg 폴더에 ffmpeg/ffprobe가 지금도 있는지. 없으면 없는 파일 경로."""
+    if location is None:
+        return None
+    exts = [".exe", ""] if sys.platform.startswith("win") else [""]
+    for name in ("ffmpeg", "ffprobe"):
+        if not any((location / (name + e)).is_file() for e in exts):
+            return location / (name + exts[0])
+    return None
+
+
+def _forget_failed_ffmpeg_checks() -> None:
+    """yt-dlp는 ffmpeg 버전 확인 결과를 프로그램이 끝날 때까지 기억한다.
+
+    한 번 일시적으로 실행에 실패하면(백신 검사 중 등) 이후 모든 다운로드가 'ffmpeg not found'가
+    되므로, 실패한 기록만 지워 다음 다운로드에서 다시 확인하게 한다.
+    """
+    cache = getattr(FFmpegPostProcessor, "_version_cache", None)
+    if isinstance(cache, dict):
+        for key in [k for k, v in cache.items() if k is not None and not v]:
+            cache.pop(key, None)
+
+
 def download(
     url: str,
     spec: Spec,
@@ -254,6 +279,13 @@ def download(
             common.archive_dir.mkdir(parents=True, exist_ok=True)
     except OSError as e:
         return Result(url, ok=False, error=to_user_error(e))
+
+    missing = _missing_ffmpeg(common.ffmpeg_location)
+    if missing is not None:
+        return Result(url, ok=False, error=UserError(
+            "ffmpeg 파일이 사라졌습니다. 압축 파일 안에서 바로 실행했거나 백신이 지웠을 수 있습니다. "
+            "압축을 모두 푼 폴더에서 프로그램을 다시 실행하세요.", f"없는 파일: {missing}"))
+    _forget_failed_ffmpeg_checks()
 
     logger = _Logger()
     tracker = _ProgressTracker(on_progress, cancel)

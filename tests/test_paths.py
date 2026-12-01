@@ -72,3 +72,8 @@ def test_js_runtimes_option_is_valid_for_yt_dlp():
     import yt_dlp
     with yt_dlp.YoutubeDL({"js_runtimes": paths.js_runtimes(), "quiet": True}):
         pass
+
+
+def test_running_from_zip_detects_explorer_temp():
+    assert paths.running_from_zip(r"C:\Users\a\AppData\Local\Temp\Temp1_ytd-windows-x64.zip\ytd\ytd.exe")
+    assert not paths.running_from_zip(r"C:\Users\a\Downloads\ytd-windows-x64\ytd\ytd.exe")

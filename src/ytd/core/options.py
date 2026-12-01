@@ -1,6 +1,7 @@
 """사용자 선택 → yt-dlp 옵션 dict 변환. 네트워크 없이 테스트할 수 있도록 순수 함수로 유지한다."""
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -108,6 +109,20 @@ def video_format_selector(spec: VideoSpec) -> str:
     return "/".join(choices)
 
 
+# Windows 경로 한도(260자)에서 다운로드 중 붙는 꼬리(.f399.mp4.part, .temp.m4a, .en.vtt 등)를 위해 남겨 둘 여유
+_WIN_MAX_PATH = 259
+_WIN_SUFFIX_RESERVE = 30
+_MIN_NAME = 20
+
+
+def windows_name_limit(output_dir: Path, platform: str | None = None) -> int | None:
+    """Windows에서 파일 이름(확장자 제외)에 쓸 수 있는 최대 글자 수. 다른 OS는 None."""
+    if not (platform or sys.platform).startswith("win"):
+        return None
+    room = _WIN_MAX_PATH - len(str(output_dir)) - 1 - _WIN_SUFFIX_RESERVE
+    return max(_MIN_NAME, room)
+
+
 def build_options(spec: Spec, common: CommonSpec) -> dict:
     """yt-dlp YoutubeDL에 넘길 옵션 dict를 만든다 (hook·logger는 engine에서 추가)."""
     opts: dict = {
@@ -124,6 +139,9 @@ def build_options(spec: Spec, common: CommonSpec) -> dict:
         "no_color": True,
         "overwrites": False,
     }
+    trim = windows_name_limit(common.output_dir)
+    if trim is not None:
+        opts["trim_file_name"] = trim
     if common.js_runtimes is not None:
         opts["js_runtimes"] = common.js_runtimes
     if common.archive_dir is not None:

@@ -255,6 +255,7 @@ python packaging/build.py --network  # 자체 점검에서 실제 다운로드�
 | M4 ✅ (macOS 확인) | **영상 URL 목록 입력**(붙여넣기·txt 불러오기·중복 제거·완료 요약·실패 재시도), 재생목록 선택 창, 동시 다운로드, 중복 건너뛰기 | URL 30개 목록(중복·잘못된 줄 섞음) 정상 처리, 20개짜리 재생목록 정상 처리 |
 | M5 ✅ (macOS 확인) | 설정 창·저장, 쿠키 옵션, 자막 | 재실행 시 설정 유지 |
 | M6 ✅ (2026-11-30 v0.1.0 공개: CI 3개 OS 빌드·자체 점검 통과, macOS는 실제 다운로드까지 확인 / Windows·Linux 실제 PC 실행은 미확인) | PyInstaller 패키징(+AppImage), ffmpeg 동봉, GitHub Actions 3개 OS 빌드 | Python 없는 Windows PC, 깨끗한 Ubuntu에서 실행 |
+| v0.1.1 ✅ (2026-12-01) | Windows 실사용 피드백 반영: zip 안에서 실행 시 경고, ffmpeg 사라짐/일시 실패 대응, Windows 경로 260자 한도에 맞춰 파일 이름 자르기, 중복 실행 방지(기존 창 앞으로) | Windows에서 압축 푼 뒤 여러 곡 연속 받기 |
 | M7 | 업데이트 확인, 다크 모드, 영어 UI (선택) | — |
 
 # 9. 테스트 체크리스트 (각 OS에서)

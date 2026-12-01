@@ -97,3 +97,20 @@ def test_download_audio_mp3_then_skip_by_archive(tmp_path):
 def test_download_bad_url_gives_user_error(tmp_path):
     r = engine.download("https://www.youtube.com/watch?v=xxxxxxxxxxx", AudioSpec(), _common(tmp_path))
     assert not r.ok and r.error is not None
+
+
+def test_download_reports_missing_ffmpeg(tmp_path):
+    from ytd.core.options import AudioSpec
+    common = CommonSpec(output_dir=tmp_path / "out", ffmpeg_location=tmp_path / "gone")
+    r = engine.download("https://www.youtube.com/watch?v=jNQXAC9IVRw", AudioSpec(), common)
+    assert not r.ok and "압축" in r.error.message and "ffmpeg" in r.error.detail
+
+
+def test_failed_ffmpeg_check_is_forgotten():
+    from yt_dlp.postprocessor.ffmpeg import FFmpegPostProcessor
+    cache = FFmpegPostProcessor._version_cache
+    cache["/x/ffmpeg"] = False
+    cache["/y/ffmpeg"] = "7.0"
+    engine._forget_failed_ffmpeg_checks()
+    assert "/x/ffmpeg" not in cache and cache["/y/ffmpeg"] == "7.0" and None in cache
+    cache.pop("/y/ffmpeg")

@@ -57,6 +57,19 @@ def find_ffmpeg(platform: str | None = None) -> Path | None:
     return Path(found).parent if found else None
 
 
+_ZIP_TEMP = re.compile(r"(?i)\.zip$")
+
+
+def running_from_zip(executable: str | None = None) -> bool:
+    """Windows 탐색기에서 압축을 풀지 않고 zip 안의 exe를 실행했는지.
+
+    탐색기는 임시 폴더(예: %TEMP%\\Temp1_ytd-windows-x64.zip\\)에 잠깐 풀었다가 지운다.
+    그러면 처음엔 되다가 도중에 ffmpeg 같은 파일이 사라진다.
+    """
+    folders = re.split(r"[\\/]", executable or sys.executable)[:-1]
+    return any(_ZIP_TEMP.search(part) for part in folders)
+
+
 def _exe(name: str, platform: str | None = None) -> str:
     return f"{name}.exe" if platform_key(platform) == "win" else name
 
